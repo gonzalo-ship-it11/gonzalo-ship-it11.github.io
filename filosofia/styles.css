@@ -1,0 +1,1717 @@
+/* ============================================================
+   ATLAS UNIVERSAL DE LA FILOSOFÍA — SISTEMA DE DISEÑO
+   Estética: Editorial luminosa, cálida, colorida y museística
+   ============================================================ */
+
+:root {
+  /* Superficies cálidas con textura sutil */
+  --bg-page: #faf6ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3ece0;
+  --bg-warm: #efe6d5;
+
+  /* Tintas y contraste */
+  --ink-primary: #1c1917;
+  --ink-secondary: #44403c;
+  --ink-muted: #6b635b;
+  --border-soft: rgba(28, 25, 23, 0.1);
+  --border-medium: rgba(28, 25, 23, 0.18);
+
+  /* Paleta vibrante por tradición */
+  --c-occidente: #c2410c;
+  --c-occidente-bg: #fff3eb;
+  --c-occidente-2: #1d4ed8;
+
+  --c-oriente: #b91c1c;
+  --c-oriente-bg: #fef2f2;
+  --c-oriente-2: #0f766e;
+
+  --c-india: #d97706;
+  --c-india-bg: #fffbeb;
+  --c-india-2: #9333ea;
+
+  --c-islam: #0e7490;
+  --c-islam-bg: #ecfeff;
+  --c-islam-2: #b45309;
+
+  --c-africa: #15803d;
+  --c-africa-bg: #f0fdf4;
+  --c-africa-2: #ca8a04;
+
+  --c-america: #047857;
+  --c-america-bg: #ecfdf5;
+  --c-america-2: #c2410c;
+
+  /* Acento Tomista (Oro antiguo y azul escolástico) */
+  --c-tomismo: #9a3412;
+  --c-tomismo-gold: #b45309;
+  --c-tomismo-bg: #fef7e6;
+  --c-tomismo-border: #e5c07b;
+
+  /* Tipografía */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radios y sombras */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.06);
+  --shadow-md: 0 10px 30px rgba(28, 25, 23, 0.09);
+  --shadow-lg: 0 22px 55px rgba(28, 25, 23, 0.15);
+  --shadow-hover: 0 24px 48px rgba(28, 25, 23, 0.18);
+
+  --transition-fast: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-spring: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(217, 119, 6, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 88% 15%, rgba(14, 116, 144, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 50% 95%, rgba(194, 65, 12, 0.06) 0%, transparent 45%);
+  background-attachment: fixed;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin-top: 0;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   HEADER & NAVEGACIÓN
+   ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 246, 238, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: var(--ink-primary);
+}
+
+.brand-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #c2410c, #d97706);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.28);
+  transition: transform var(--transition-spring);
+}
+
+.brand:hover .brand-emblem {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.brand-emblem.small {
+  width: 36px;
+  height: 36px;
+  font-size: 1.25rem;
+}
+
+.brand-text strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.brand-text small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--bg-subtle);
+  padding: 0.3rem;
+  border-radius: 999px;
+}
+
+.nav-link {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  transition: all var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.nav-link.active {
+  background: var(--bg-surface);
+  color: var(--c-occidente);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.search-box {
+  position: relative;
+  width: 260px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+#global-search {
+  width: 100%;
+  padding: 0.56rem 0.9rem 0.56rem 2.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: var(--ink-primary);
+  transition: all var(--transition-fast);
+}
+
+#global-search:focus {
+  outline: none;
+  border-color: var(--c-occidente);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.14);
+  width: 300px;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 360px;
+  max-height: 440px;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-soft);
+  z-index: 200;
+  padding: 0.4rem;
+}
+
+.search-result-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.search-result-item:hover {
+  background: var(--bg-subtle);
+}
+
+.search-result-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.search-result-info strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.search-result-info small {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+
+.progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--c-tomismo-border);
+  background: var(--c-tomismo-bg);
+  color: var(--c-tomismo);
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: transform var(--transition-fast);
+}
+
+.progress-pill:hover {
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   CONTENEDOR PRINCIPAL Y HERO
+   ============================================================ */
+.app-root {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+  min-height: 82vh;
+}
+
+.hero {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: 3.6rem 3.2rem;
+  margin-bottom: 3rem;
+  background:
+    linear-gradient(125deg, #fffaf0 0%, #fef0db 42%, #e6f4f1 100%);
+  border: 1px solid rgba(180, 83, 9, 0.18);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-occidente);
+  margin-bottom: 0.85rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 4.4vw, 3.65rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 1.1rem;
+  line-height: 1.08;
+}
+
+.hero-lead {
+  font-size: 1.1rem;
+  color: var(--ink-secondary);
+  max-width: 60ch;
+  margin-bottom: 1.8rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #c2410c, #d97706);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 22px rgba(194, 65, 12, 0.28);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(194, 65, 12, 0.36);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  border-color: var(--c-occidente);
+  color: var(--c-occidente);
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.stat-card span {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.stat-1 strong { color: var(--c-occidente); }
+.stat-2 strong { color: var(--c-islam); }
+.stat-3 strong { color: var(--c-africa); }
+.stat-4 strong { color: var(--c-tomismo-gold); }
+
+/* ============================================================
+   SECCIONES Y TARJETAS DE TRADICIONES MUNDIALES
+   ============================================================ */
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  margin-bottom: 0.35rem;
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--ink-secondary);
+  max-width: 65ch;
+}
+
+.traditions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.tradition-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  text-align: left;
+  overflow: hidden;
+  transition: transform var(--transition-med), box-shadow var(--transition-med);
+}
+
+.tradition-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: var(--t-gradient);
+}
+
+.tradition-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.tradition-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tradition-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--t-soft);
+  color: var(--t-color);
+}
+
+.tradition-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.tradition-card h3 {
+  font-size: 1.55rem;
+  margin: 0.45rem 0 0.5rem;
+  color: var(--ink-primary);
+}
+
+.tradition-card p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-secondary);
+}
+
+.tradition-preview-faces {
+  display: flex;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+
+.tradition-preview-face {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  overflow: hidden;
+  margin-left: -10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-spring);
+  background: var(--bg-subtle);
+}
+
+.tradition-preview-face:first-child {
+  margin-left: 0;
+}
+
+.tradition-card:hover .tradition-preview-face {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.tradition-more-pill {
+  margin-left: 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--t-color);
+}
+
+.tradition-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-soft);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--t-color);
+}
+
+.tradition-footer svg {
+  transition: transform var(--transition-fast);
+}
+
+.tradition-card:hover .tradition-footer svg {
+  transform: translateX(5px);
+}
+
+/* ============================================================
+   BANNER DESTACADO DE SANTO TOMÁS EN HOME
+   ============================================================ */
+.thomism-spotlight {
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  background: linear-gradient(135deg, #fef6e4 0%, #fce8c3 100%);
+  border: 1px solid var(--c-tomismo-border);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 3.5rem;
+}
+
+.thomism-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+
+.thomism-spotlight h3 {
+  font-size: 1.6rem;
+  color: var(--c-tomismo);
+  margin-bottom: 0.45rem;
+}
+
+.thomism-spotlight p {
+  margin: 0;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+}
+
+/* ============================================================
+   VISTA DE TRADICIÓN Y LÍNEA TEMPORAL INTERACTIVA
+   ============================================================ */
+.tradition-hero {
+  border-radius: var(--radius-xl);
+  padding: 2.6rem 2.8rem;
+  margin-bottom: 2.2rem;
+  background: var(--t-hero-bg);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.tradition-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.btn-back-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: all var(--transition-fast);
+}
+
+.btn-back-inline:hover {
+  background: #fff;
+  transform: translateX(-3px);
+}
+
+.tradition-hero h1 {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  margin-bottom: 0.75rem;
+}
+
+.tradition-hero-desc {
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  max-width: 72ch;
+  margin-bottom: 1.5rem;
+}
+
+/* Cuadro tomista de toda la tradición */
+.tradition-thomism-note {
+  background: rgba(255, 255, 255, 0.88);
+  border-left: 5px solid var(--c-tomismo-gold);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.tradition-thomism-note strong {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--c-tomismo);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.tradition-thomism-note p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+/* Filtros de época en la línea temporal */
+.era-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2.2rem;
+  align-items: center;
+}
+
+.era-pill {
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: all var(--transition-fast);
+}
+
+.era-pill:hover {
+  border-color: var(--t-color, var(--c-occidente));
+  color: var(--t-color, var(--c-occidente));
+}
+
+.era-pill.active {
+  background: var(--t-color, var(--c-occidente));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   LÍNEA TEMPORAL INTERACTIVA CON ZOOM DE IMAGEN EN HOVER
+   ============================================================ */
+.timeline-wrapper {
+  position: relative;
+  padding: 1.5rem 0 3rem;
+}
+
+.timeline-spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--t-color, #c2410c), var(--t-color-2, #d97706));
+  opacity: 0.3;
+}
+
+.timeline-era-divider {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin: 2.4rem 0 1.8rem;
+}
+
+.timeline-era-divider:first-of-type {
+  margin-top: 0;
+}
+
+.timeline-era-label {
+  background: var(--t-color, #c2410c);
+  color: #fff;
+  padding: 0.48rem 1.35rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+  letter-spacing: 0.02em;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 84px 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline-node {
+  grid-column: 2;
+  justify-self: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 5px solid var(--t-color, #c2410c);
+  box-shadow: 0 0 0 5px var(--bg-page);
+  z-index: 3;
+  transition: transform var(--transition-spring), background var(--transition-fast);
+}
+
+.timeline-item:hover .timeline-node {
+  transform: scale(1.35);
+  background: var(--t-color, #c2410c);
+}
+
+.timeline-card {
+  position: relative;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 1.55rem;
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--transition-med),
+    box-shadow var(--transition-med),
+    border-color var(--transition-fast);
+}
+
+.timeline-item.left .timeline-card {
+  grid-column: 1;
+}
+
+.timeline-item.right .timeline-card {
+  grid-column: 3;
+}
+
+.timeline-item.left .timeline-date-side {
+  grid-column: 3;
+  text-align: left;
+  padding-left: 0.75rem;
+}
+
+.timeline-item.right .timeline-date-side {
+  grid-column: 1;
+  text-align: right;
+  padding-right: 0.75rem;
+}
+
+.timeline-date-side {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.timeline-date-side small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
+/* Efecto estrella pedido por el usuario: al pasar el ratón, la imagen se hace grande */
+.philosopher-portrait-frame {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  border-radius: 22px;
+  overflow: visible;
+  flex-shrink: 0;
+  z-index: 4;
+}
+
+.philosopher-portrait-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 20px rgba(28, 25, 23, 0.14);
+  transition:
+    transform var(--transition-spring),
+    box-shadow var(--transition-med),
+    border-radius var(--transition-med);
+  transform-origin: center center;
+}
+
+.timeline-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--t-color, var(--c-occidente));
+  z-index: 10;
+}
+
+.timeline-card:hover .philosopher-portrait-inner {
+  transform: scale(1.36) translateY(-4px);
+  box-shadow: 0 22px 42px rgba(28, 25, 23, 0.28);
+  border-radius: 26px;
+}
+
+.timeline-card.is-aquinas {
+  background: linear-gradient(135deg, #fffdf7 0%, #fef3d6 100%);
+  border: 2px solid var(--c-tomismo-gold);
+}
+
+.aquinas-ribbon {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: var(--c-tomismo-gold);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.timeline-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.timeline-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.school-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--t-color, var(--c-occidente));
+  background: var(--t-soft, var(--c-occidente-bg));
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.studied-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.timeline-card h3 {
+  font-size: 1.32rem;
+  margin: 0.2rem 0 0.35rem;
+  color: var(--ink-primary);
+}
+
+.timeline-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  margin: 0 0 0.55rem;
+  line-height: 1.45;
+}
+
+.timeline-summary {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin: 0 0 0.7rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.timeline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--t-color, var(--c-occidente));
+}
+
+/* ============================================================
+   DOSSIER COMPLETO DEL FILÓSOFO (MODAL INMERSIVO)
+   ============================================================ */
+.dossier-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(28, 25, 23, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5rem;
+  overflow-y: auto;
+  animation: fadeIn 0.22s ease-out;
+}
+
+.dossier-overlay[hidden] {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dossier-container {
+  width: 100%;
+  max-width: 1040px;
+  background: var(--bg-page);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  margin: auto 0;
+  animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(24px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.dossier-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.75rem;
+  background: rgba(250, 246, 238, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-back:hover {
+  background: var(--bg-subtle);
+}
+
+.dossier-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-study-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: 0.84rem;
+  transition: all var(--transition-fast);
+}
+
+.btn-study-toggle.studied {
+  background: #15803d;
+  color: #fff;
+  border-color: #15803d;
+}
+
+.btn-icon-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.btn-icon-close:hover {
+  background: var(--bg-subtle);
+}
+
+.dossier-content {
+  padding: 2.2rem 2.4rem 3.2rem;
+}
+
+.dossier-hero {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2rem;
+}
+
+.dossier-portrait {
+  width: 180px;
+  height: 180px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.dossier-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.dossier-hero h1 {
+  font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+  margin-bottom: 0.35rem;
+}
+
+.dossier-subtitle {
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.dossier-quote-box {
+  margin: 0;
+  padding: 0.9rem 1.2rem;
+  border-left: 4px solid var(--t-color, var(--c-occidente));
+  background: var(--bg-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.06rem;
+  color: var(--ink-primary);
+}
+
+.dossier-section {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem 2rem;
+  border: 1px solid var(--border-soft);
+  margin-bottom: 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.dossier-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink-primary);
+}
+
+.dossier-section p {
+  margin: 0 0 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.dossier-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* Pilares del pensamiento */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.pillar-card {
+  background: var(--bg-page);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--border-soft);
+}
+
+.pillar-card h3 {
+  font-size: 1.05rem;
+  color: var(--t-color, var(--c-occidente));
+  margin-bottom: 0.45rem;
+}
+
+.pillar-card p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Obras completas comentadas */
+.works-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.work-item {
+  padding: 1.1rem 1.3rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--t-color, var(--c-occidente));
+}
+
+.work-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+
+.work-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.work-year {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--bg-surface);
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+}
+
+.work-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+/* Conceptos clave */
+.concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+}
+
+.concept-chip {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--t-soft, var(--bg-subtle));
+  border: 1px solid var(--border-soft);
+}
+
+.concept-chip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--t-color, var(--c-occidente));
+  margin-bottom: 0.25rem;
+}
+
+.concept-chip span {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+/* Caja Especial: La Mirada de Santo Tomás de Aquino */
+.aquinas-box {
+  background: linear-gradient(135deg, #fffbf0 0%, #fcefd2 100%);
+  border: 2px solid var(--c-tomismo-border);
+  border-radius: var(--radius-lg);
+  padding: 1.9rem 2rem;
+  margin-bottom: 1.4rem;
+  box-shadow: var(--shadow-md);
+}
+
+.aquinas-box-header {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.2rem;
+}
+
+.aquinas-mini-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.aquinas-box-header h2 {
+  font-size: 1.38rem;
+  color: var(--c-tomismo);
+  margin: 0 0 0.2rem;
+}
+
+.aquinas-box-header small {
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+.aquinas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.aquinas-subcard {
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(180, 83, 9, 0.2);
+}
+
+.aquinas-subcard h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: var(--c-tomismo);
+}
+
+.aquinas-subcard p {
+  font-size: 0.89rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* Conexiones y guía de lectura */
+.links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.philosopher-link-btn {
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: 0.84rem;
+  transition: all var(--transition-fast);
+}
+
+.philosopher-link-btn:hover {
+  background: var(--c-occidente);
+  color: #fff;
+  border-color: var(--c-occidente);
+  transform: translateY(-2px);
+}
+
+.start-reading-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.92rem;
+}
+
+/* ============================================================
+   GUÍA DEL APRENDIZ Y LENTE TOMISTA
+   ============================================================ */
+.guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.guide-tab {
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.guide-tab.active {
+  background: var(--ink-primary);
+  color: #fff;
+  border-color: var(--ink-primary);
+}
+
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.35rem;
+}
+
+.branch-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 1.7rem;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-sm);
+  border-top: 5px solid var(--b-color, var(--c-occidente));
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.branch-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.branch-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.45rem;
+  color: var(--ink-primary);
+}
+
+.branch-question {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--b-color, var(--c-occidente));
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.questions-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.question-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.question-trigger {
+  width: 100%;
+  padding: 1.35rem 1.6rem;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+}
+
+.question-trigger h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.question-body {
+  padding: 0 1.6rem 1.5rem;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 1.2rem;
+}
+
+.answers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.answer-mini {
+  background: var(--bg-page);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  border: 1px solid var(--border-soft);
+}
+
+.answer-mini strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--c-occidente);
+  margin-bottom: 0.3rem;
+}
+
+.answer-mini p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+/* Rutas de aprendizaje */
+.paths-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.4rem;
+}
+
+.path-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 1.7rem;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.path-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.path-step-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.path-step-btn:hover {
+  border-color: var(--c-occidente);
+  background: var(--c-occidente-bg);
+}
+
+/* Tabla comparativa Lente Tomista */
+.thomism-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.4rem;
+}
+
+.thomism-trad-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem;
+  border: 1px solid var(--c-tomismo-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.thomism-trad-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+  color: var(--c-tomismo);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-subtle);
+  padding: 2.2rem 1.5rem;
+}
+
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-brand p {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  max-width: 55ch;
+}
+
+.footer-meta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .thomism-spotlight {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .timeline-spine {
+    left: 24px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 48px 1fr;
+  }
+
+  .timeline-node {
+    grid-column: 1;
+  }
+
+  .timeline-item.left .timeline-card,
+  .timeline-item.right .timeline-card {
+    grid-column: 2;
+  }
+
+  .timeline-item.left .timeline-date-side,
+  .timeline-item.right .timeline-date-side {
+    display: none;
+  }
+
+  .dossier-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 0.65rem 1rem;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  #global-search:focus {
+    width: 100%;
+  }
+
+  .hero {
+    padding: 2rem 1.4rem;
+  }
+
+  .timeline-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .timeline-card-meta {
+    justify-content: center;
+  }
+
+  .dossier-overlay {
+    padding: 0.5rem;
+  }
+
+  .dossier-content {
+    padding: 1.2rem 1rem 2rem;
+  }
+
+  .traditions-grid {
+    grid-template-columns: 1fr;
+  }
+}
